@@ -1,0 +1,247 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom slider styles for SimulationView */
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--thumb-color, #4f46e5);
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input[type="range"].slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--thumb-color, #4f46e5);
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input[type="range"].slider:focus {
+  outline: none;
+}
+
+input[type="range"].slider:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+input[type="range"].slider:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+/* ================= BASE ================= */
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+}
+
+/* ================= COMPONENTS ================= */
+@layer components {
+
+  /* ---------- Page ---------- */
+  .ai-page-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+
+  .ai-page-subtitle {
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  /* ---------- Inputs ---------- */
+  .ai-input {
+    background: #ffffff;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  /* ---------- Pills ---------- */
+  .ai-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- MAIN CARDS (Google AI style) ---------- */
+  .ai-card {
+    background: #ffffff;
+    border-radius: 34px;
+    border: 1px solid #e6ebf2;
+    padding: 26px;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 10px 36px rgba(15, 23, 42, 0.06);
+  }
+
+  /* ---------- INNER CAPSULE (Graph container) ---------- */
+  .ai-graph-shell {
+    background: #f8fafc;
+    border-radius: 24px;
+    padding: 18px;
+    height: 260px;
+    box-shadow: inset 0 0 0 1px rgba(226, 232, 240, 0.7);
+  }
+
+  /* ---------- Labels & Metrics ---------- */
+  .ai-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  .ai-metric {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .ai-section-title {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  /* ---------- Impact Pills ---------- */
+  .ai-impact-pill {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 999px;
+  }
+
+  .ai-impact-pill.red {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  .ai-impact-pill.amber {
+    background: #fef3c7;
+    color: #b45309;
+  }
+
+  .ai-impact-pill.slate {
+    background: #e5e7eb;
+    color: #475569;
+  }
+
+  /* ---------- Toggle (Google AI style) ---------- */
+  .toggle {
+    width: 38px;
+    height: 22px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    position: relative;
+  }
+
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.25s ease;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.15);
+  }
+
+  .peer:checked + .toggle {
+    background: #6366f1;
+  }
+
+  .peer:checked + .toggle::after {
+    transform: translateX(16px);
+  }
+
+  /* ---------- Chart ---------- */
+  .ai-chart-axis {
+    font-size: 11px;
+    fill: #94a3b8;
+  }
+
+  .ai-hover-line {
+    stroke: #c7d2fe;
+    stroke-dasharray: 4 4;
+  }
+
+  /* ---------- Tooltip ---------- */
+  .ai-tooltip {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 12px;
+    box-shadow:
+      0 4px 14px rgba(15, 23, 42, 0.12),
+      0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+
+  /* ---------- Motion ---------- */
+  .ai-fade-in {
+    animation: fadeIn 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .ai-slide-up {
+    animation: slideUp 220ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .animate-draw {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: draw 1.4s ease-out forwards;
+  }
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
